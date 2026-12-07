@@ -1,0 +1,70 @@
+@startuml
+skinparam shadowing true
+skinparam dpi 150
+
+skinparam swimlane {
+  BorderColor #64748B
+  BorderThickness 1.5
+  TitleBackgroundColor #E2E8F0
+  TitleFontColor #0F172A
+  TitleFontStyle bold
+}
+
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  BorderThickness 1.5
+  RoundCorner 12
+  FontColor #1E3A8A
+  FontSize 11
+}
+
+skinparam diamond {
+  BackgroundColor #FEF3C7
+  BorderColor #D97706
+  BorderThickness 1.5
+  FontColor #78350F
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+}
+
+|Пользователь|
+start
+:Открывает форму добавления рецепта; <<#DBEAFE>>
+:Указывает название, ингредиенты,\nшаги приготовления и фото; <<#DBEAFE>>
+:Нажимает «Отправить на проверку»; <<#DBEAFE>>
+
+|Приложение|
+:Проверяет заполнение обязательных полей; <<#E0F2FE>>
+if (Все поля заполнены?) then (да)
+  :Сохраняет рецепт со статусом\n«На модерации»; <<#DCFCE7>>
+  :Отправляет заявку модератору; <<#DCFCE7>>
+else (нет)
+  :Показывает ошибку заполнения; <<#FEE2E2>>
+  |Пользователь|
+  :Исправляет данные в форме; <<#FEF9C3>>
+  stop
+endif
+
+|Модератор|
+:Открывает рецепт на проверку; <<#FCE7F3>>
+if (Рецепт соответствует правилам?) then (да)
+  :Нажимает «Одобрить»; <<#D1FAE5>>
+  |Приложение|
+  :Публикует рецепт в общем каталоге; <<#DCFCE7>>
+  |Пользователь|
+  :Видит рецепт в общем списке; <<#DBEAFE>>
+else (нет)
+  |Модератор|
+  :Отклоняет рецепт и указывает причину; <<#FEE2E2>>
+  |Приложение|
+  :Меняет статус на «Отклонён»; <<#FEE2E2>>
+  |Пользователь|
+  :Получает уведомление об отказе; <<#FEF9C3>>
+endif
+stop
+@enduml
