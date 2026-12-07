@@ -1,3 +1,5 @@
+# Lucru individual, вариант 6
+
 Индивидуальная работа по дисциплине **Planificarea aplicațiilor Desktop**.
 
 ## О проекте
@@ -9,7 +11,7 @@
 | Файл / Папка | Описание |
 | :--- | :--- |
 | `SRS_CookBook.md` | Спецификация функциональных и нефункциональных требований (SRS) |
-| `Figma Dashboard/` | Скриншот интерфейса и ярлык `CookBook Dashboard.url` на макет в Figma |
+| `Figma CookBook/` | Скриншот интерфейса и ярлык `CookBook Figma.url` на макет в Figma |
 | `UML Diagrams/` | Диаграммы `Use Case` и `Activity` (изображения `.png` и код PlantUML `.txt`) |
 | `Studiul_Individual.docx` | Итоговый отчёт по индивидуальной работе |
 | `README.md` | Описание проекта и структуры репозитория |
@@ -41,7 +43,7 @@
 
 ## Макет интерфейса
 
-Дизайн интерфейса: [CookBook Dashboard в Figma](https://www.figma.com/design/WFyo0wSsEgA26Jctj4WiWw/CookBook_Varianta6?node-id=0-1&t=6KCneM2pVqF7JDp9-1)
+Дизайн интерфейса: [CookBook в Figma](https://www.figma.com/design/WFyo0wSsEgA26Jctj4WiWw/CookBook_Varianta6?node-id=0-1&t=6KCneM2pVqF7JDp9-1)
 
 ## Автор
 
